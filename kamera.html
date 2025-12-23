@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Kamera</title>
+</head>
+<body>
+  <h2>Kamera Açılıyor</h2>
+  <video id="video" autoplay playsinline></video>
+
+  <script>
+    navigator.mediaDevices.getUserMedia({ video: true, audio: false })
+      .then(stream => {
+        document.getElementById("video").srcObject = stream;
+      })
+      .catch(err => {
+        alert("Kamera izni verilmedi!");
+      });
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
